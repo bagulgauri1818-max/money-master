@@ -1,54 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Money Master - Paisa Game</title>
+<title>Money Master - Learn Money By Playing</title>
 <style>
   body{font-family:'Segoe UI',Arial; background:#F3F4F8; text-align:center; padding:20px;}
   .card{background:white; max-width:550px; margin:20px auto; padding:28px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1);}
   h1{color:#1A1E2E;} .money{font-size:28px; font-weight:800; color:#6366F1;}
   button{display:block; width:100%; padding:14px; margin:10px 0; border-radius:14px; border:1px solid #E8EAF2; background:#F7F7FB; font-size:15px; cursor:pointer; text-align:left;}
   button:hover{background:#EEF0FA;}
-  .lang-btn{display:inline-block; width:auto; padding:8px 16px; border-radius:20px; background:#1A1E2E; color:white; font-weight:700; margin:4px;}
   .result{background:#EEF0FA; padding:15px; border-radius:14px; margin-top:15px; font-size:14px; line-height:1.6;}
+  .next{background:#6366F1 !important; color:white !important; font-weight:700; text-align:center;}
 </style>
 </head>
 <body>
 <div class="card">
   <h1>💰 Money Master</h1>
-  <p id="subtitle">Learn Money By Playing!</p>
-  <div>
-    <button class="lang-btn" onclick="setLang('en')">English</button>
-    <button class="lang-btn" onclick="setLang('hi')">हिंदी</button>
-    <button class="lang-btn" onclick="setLang('mr')">मराठी</button>
-  </div>
+  <p>Learn Money By Playing! No boring books.</p>
   <div class="money" id="money">💰 ₹1000</div>
   <h2 id="question">Loading...</h2>
   <div id="options"></div>
   <div class="result" id="result" style="display:none"></div>
-  <button id="nextBtn" style="display:none; background:#6366F1; color:white; font-weight:700;" onclick="nextRound()">Next Round →</button>
+  <button id="nextBtn" class="next" style="display:none;" onclick="nextRound()">Next Round →</button>
 </div>
 
 <script>
 let money = 1000;
-let lang = 'en';
 let round = 0;
-
 const data = [
-  {
-    en: { q: "You got ₹1000 for your birthday. What will you do?", opts: ["Spend all on shopping 🛍️", "Save ₹500 in piggy bank 🐷", "Invest ₹500 in learning a skill 📚"], res: ["You spent all! Money = ₹0. Fun for 1 day only.", "Smart! You saved ₹500. Money = ₹500 + Safe!", "Best! You learned a skill. Money = ₹800 after 1 month!"] },
-    hi: { q: "Tumhe birthday pe ₹1000 mile. Tum kya karoge?", opts: ["Sab shopping pe kharch kar do 🛍️", "₹500 piggy bank me bachao 🐷", "₹500 skill seekhne me lagao 📚"], res: ["Sab kharch! Paisa = ₹0. Maza sirf 1 din.", "Smart! Tumne ₹500 bachaye. Paisa = ₹500 + Safe!", "Best! Tumne skill sikhi. 1 mahine baad Paisa = ₹800!"] },
-    mr: { q: "Tumhala birthday la ₹1000 milale. Tum kay karal?", opts: ["Sagla shopping var kharch kara 🛍️", "₹500 piggy bank madhe vachva 🐷", "₹500 kaushalya shiknyat lava 📚"], res: ["Sagla kharch! Paisa = ₹0. Maza fakt 1 divas.", "Smart! Tumhi ₹500 vachavle. Paisa = ₹500 + Safe!", "Best! Tumhi kaushalya shiklat. 1 mahinyanantar Paisa = ₹800!"] }
-  },
-  {
-    en: { q: "Your friend says: Put money in a magic scheme, double in 1 week! What will you do?", opts: ["Put all money! Double sounds great!", "Ask: Is it safe? Check first.", "Say No, save it safely."], res: ["Oh no! It was a scam. Money = ₹0. Always check!", "Good! You checked. You saved your money!", "Perfect! You avoided scam. Money safe!"] },
-    hi: { q: "Dost kehta hai: Magic scheme me paisa daalo, 1 hafte me double! Tum kya karoge?", opts: ["Sab paisa daal do! Double sunke accha laga!", "Pucho: Kya ye safe hai? Pehle check karo.", "Mana kar do, safely bachao."], res: ["Oh no! Ye scam tha. Paisa = ₹0. Hamesha check karo!", "Good! Tumne check kiya. Paisa bach gaya!", "Perfect! Tumne scam se bachaya. Paisa safe!"] },
-    mr: { q: "Mitra mhanto: Magic scheme madhe paisa tak, 1 aathvadyat double! Tum kay karal?", opts: ["Sagla paisa tak! Double aikun chan vatla!", "Vichara: He safe aahe ka? Adhi check kara.", "Nahi mhna, safely vachva."], res: ["Are bapre! Ha scam hota. Paisa = ₹0. Nehmi check kara!", "Chan! Tumhi check kele. Paisa vachla!", "Perfect! Tumhi scam pasun vachlat. Paisa safe!"] }
-  }
+  { q: "You got ₹1000 for your birthday. What will you do?", opts: ["Spend all on shopping 🛍️", "Save ₹500 in piggy bank 🐷", "Invest ₹500 in learning a skill 📚"], res: ["You spent all! Money = ₹0. Fun for 1 day only.", "Smart! You saved ₹500. Money = ₹500 + Safe!", "Best! You learned a skill. Money = ₹800 after 1 month!"] },
+  { q: "Your friend says: Put money in a magic scheme, double in 1 week! What will you do?", opts: ["Put all money! Double sounds great!", "Ask: Is it safe? Check first.", "Say No, save it safely."], res: ["Oh no! It was a scam. Money = ₹0. Always check!", "Good! You checked. You saved your money!", "Perfect! You avoided a scam. Money is safe!"] },
+  { q: "You want a new phone for ₹5000. You have ₹1000. What will you do?", opts: ["Take a loan and buy it now", "Save ₹500 every month for 10 months", "Buy a cheaper phone for ₹1000"], res: ["Loan = Debt! You will pay extra interest. Bad idea.", "Perfect! Slow and smart. In 10 months, phone is yours, no debt!", "Smart too! You live within your budget."] }
 ];
-
-function setLang(l){ lang=l; showRound(); }
 function showRound(){
-  const d = data[round][lang];
+  const d = data[round];
   document.getElementById('question').innerText = d.q;
   document.getElementById('money').innerText = "💰 ₹" + money;
   let html = "";
@@ -58,20 +42,20 @@ function showRound(){
   document.getElementById('nextBtn').style.display = "none";
 }
 function choose(i){
-  const d = data[round][lang];
+  const d = data[round];
   document.getElementById('result').style.display = "block";
   document.getElementById('result').innerText = d.res[i];
-  if(i==0) money = 0;
-  if(i==1) money = 500;
-  if(i==2 && round==0) money = 800;
+  if(round==0 && i==0) money = 0;
+  if(round==0 && i==1) money = 500;
+  if(round==0 && i==2) money = 800;
   document.getElementById('money').innerText = "💰 ₹" + money;
   document.getElementById('nextBtn').style.display = "block";
 }
 function nextRound(){
   round++;
   if(round >= data.length){
-    document.getElementById('question').innerText = lang=='en' ? "Game Over! You are now a Money Master!" : lang=='hi' ? "Game Over! Tum ab Money Master ho!" : "Game Over! Tumhi aata Money Master aahat!";
-    document.getElementById('options').innerHTML = "";
+    document.getElementById('question').innerText = "Game Over! You are now a Money Master! 🎉";
+    document.getElementById('options').innerHTML = "<p>You learned: Save first, check before investing, avoid debt.</p>";
     document.getElementById('nextBtn').style.display = "none";
     return;
   }
