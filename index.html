@@ -10,6 +10,7 @@
   button:hover{background:#EEF0FA;}
   .result{background:#EEF0FA; padding:15px; border-radius:14px; margin-top:15px; font-size:14px; line-height:1.6;}
   .next{background:#6366F1 !important; color:white !important; font-weight:700; text-align:center;}
+  .restart{background:#1A1E2E !important; color:white !important; font-weight:700; text-align:center;}
 </style>
 </head>
 <body>
@@ -21,6 +22,7 @@
   <div id="options"></div>
   <div class="result" id="result" style="display:none"></div>
   <button id="nextBtn" class="next" style="display:none;" onclick="nextRound()">Next Round →</button>
+  <button id="restartBtn" class="restart" style="display:none;" onclick="restartGame()">🔄 Play Again</button>
 </div>
 
 <script>
@@ -40,6 +42,7 @@ function showRound(){
   document.getElementById('options').innerHTML = html;
   document.getElementById('result').style.display = "none";
   document.getElementById('nextBtn').style.display = "none";
+  document.getElementById('restartBtn').style.display = "none";
 }
 function choose(i){
   const d = data[round];
@@ -57,8 +60,15 @@ function nextRound(){
     document.getElementById('question').innerText = "Game Over! You are now a Money Master! 🎉";
     document.getElementById('options').innerHTML = "<p>You learned: Save first, check before investing, avoid debt.</p>";
     document.getElementById('nextBtn').style.display = "none";
+    document.getElementById('restartBtn').style.display = "block";
     return;
   }
+  showRound();
+}
+function restartGame(){
+  money = 1000;
+  round = 0;
+  document.getElementById('restartBtn').style.display = "none";
   showRound();
 }
 showRound();
