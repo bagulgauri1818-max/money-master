@@ -31,7 +31,8 @@ let round = 0;
 const data = [
   { q: "You got ₹1000 for your birthday. What will you do?", opts: ["Spend all on shopping 🛍️", "Save ₹500 in piggy bank 🐷", "Invest ₹500 in learning a skill 📚"], res: ["You spent all! Money = ₹0. Fun for 1 day only.", "Smart! You saved ₹500. Money = ₹500 + Safe!", "Best! You learned a skill. Money = ₹800 after 1 month!"] },
   { q: "Your friend says: Put money in a magic scheme, double in 1 week! What will you do?", opts: ["Put all money! Double sounds great!", "Ask: Is it safe? Check first.", "Say No, save it safely."], res: ["Oh no! It was a scam. Money = ₹0. Always check!", "Good! You checked. You saved your money!", "Perfect! You avoided a scam. Money is safe!"] },
-  { q: "You want a new phone for ₹5000. You have ₹1000. What will you do?", opts: ["Take a loan and buy it now", "Save ₹500 every month for 10 months", "Buy a cheaper phone for ₹1000"], res: ["Loan = Debt! You will pay extra interest. Bad idea.", "Perfect! Slow and smart. In 10 months, phone is yours, no debt!", "Smart too! You live within your budget."] }
+  { q: "You want a new phone for ₹5000. You have ₹1000. What will you do?", opts: ["Take a loan and buy it now", "Save ₹500 every month for 10 months", "Buy a cheaper phone for ₹1000"], res: ["Loan = Debt! You will pay extra interest. Bad idea.", "Perfect! Slow and smart. In 10 months, phone is yours, no debt!", "Smart too! You live within your budget."] },
+  { q: "You get ₹2000 every month. You spend ₹1500 on food, fun and shopping. What is your budget plan?", opts: ["Spend all ₹2000. Budget doesn't matter.", "Keep ₹500 for emergency, spend ₹1500.", "Make a plan: ₹1000 for needs, ₹500 for fun, ₹500 for saving."], res: ["No plan = No money left! If emergency comes, you have ₹0.", "Good! You kept emergency money. You are safe!", "Perfect! This is called Budgeting. Needs + Fun + Saving = Smart Money Master!"] }
 ];
 function showRound(){
   const d = data[round];
@@ -58,7 +59,7 @@ function nextRound(){
   round++;
   if(round >= data.length){
     document.getElementById('question').innerText = "Game Over! You are now a Money Master! 🎉";
-    document.getElementById('options').innerHTML = "<p>You learned: Save first, check before investing, avoid debt.</p>";
+    document.getElementById('options').innerHTML = "<p>You learned: Save first, check before investing, avoid debt, and make a budget.</p>";
     document.getElementById('nextBtn').style.display = "none";
     document.getElementById('restartBtn').style.display = "block";
     return;
